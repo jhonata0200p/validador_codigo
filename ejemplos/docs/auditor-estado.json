@@ -1,0 +1,117 @@
+{
+  "hashes": {
+    "procesamiento_pagos.py": "ead559dedf6821ae5b67c8c220847c0025fa303fd9e3a21e494496598c9987ec",
+    "generador_aleatorio.py": "10dc4172274bb6d8a6e83caa90634027ed6a46e66cbe05462a67843338b56573"
+  },
+  "historial": [
+    {
+      "id_analisis": "loc_1787251094_a49fe7",
+      "origen_evento": "Guardado Local (Watchdog - Ctrl+S)",
+      "fecha": "2026-08-20T18:38:14Z",
+      "archivo": "generador_aleatorio.py",
+      "autor": "Jhonatan Miranda",
+      "analisis_qodo": {
+        "score_legibilidad": 6.0,
+        "nivel_complejidad": "Baja",
+        "lineas_totales": 75,
+        "anidamientos_maximos": 2,
+        "alertas_detectadas": [
+          "Error de sintaxis en la línea 8: 'printa' no es una función definida."
+        ]
+      },
+      "optimizacion_ia": {
+        "resumen_refactor": "Corrección de error de sintaxis por uso de función inexistente 'printa'.",
+        "codigo_original": "printa(\"\\n¡5 CVs aleatorios creados exitosamente!\")",
+        "codigo_sugerido": "print(\"\\n¡5 CVs aleatorios creados exitosamente!\")"
+      },
+      "sincronizacion_documentacion": {
+        "modulo": "generador_aleatorio.py",
+        "texto_markdown_copiable": "# Documentación de Módulo - generador_aleatorio.py\nFecha: 2026-08-20T18:38:49Z\n\n## Descripción\nEste script genera archivos PDF con contenido aleatorio simulando currículums vitae (CVs) utilizando la librería `FPDF`.\n\n## Análisis de Cambios\nSe identificó una regresión crítica en la última línea del script. Un cambio incorrecto reemplazó la función built-in `print` por un término no definido `printa`.\n\n### Impacto\n- **Fallo en Runtime**: El script lanzará un error de tipo `NameError` al llegar al final de su ejecución.\n- **Automatización**: Aunque los archivos PDF se generan correctamente, el código de salida (exit code) del script será distinto de cero, lo que puede romper pipelines de integración o scripts orquestadores.\n\n### Corrección\nSe restaura la función estándar `print` para garantizar que el mensaje de éxito se imprima en la consola sin interrupciones.",
+        "ruta_guardada": "docs/conocimiento/generador_aleatoriopy.md"
+      },
+      "mensaje": "Error de sintaxis en la línea 8: 'printa' no es una función definida.; Uso de la función inexistente 'printa' que causa un NameError en tiempo de ejecución.",
+      "estado": "requiere_mejora",
+      "resumen_arquitectonico": "Se revierte un cambio de sintaxis erróneo en la salida estándar de consola. No existen cambios estructurales en la API del generador."
+    },
+    {
+      "id_analisis": "loc_1787250935_8ebeba",
+      "origen_evento": "Guardado Local (Watchdog - Ctrl+S)",
+      "fecha": "2026-08-20T18:35:35Z",
+      "archivo": "generador_aleatorio.py",
+      "autor": "Jhonatan Miranda",
+      "analisis_qodo": {
+        "score_legibilidad": 8.0,
+        "nivel_complejidad": "Baja",
+        "lineas_totales": 75,
+        "anidamientos_maximos": 2,
+        "alertas_detectadas": [
+          "La función generar_contenido_aleatorio no devuelve el nombre del archivo generado, solo el directorio donde se encuentra."
+        ]
+      },
+      "optimizacion_ia": {
+        "resumen_refactor": "Desacoplamiento de variables globales y mejora de compatibilidad de rutas mediante os.path.join.",
+        "codigo_original": "def generar_contenido_aleatorio():\n    nombre_completo = f\"{random.choice(nombres)} {random.choice(apellidos)}\"\n    \n    # 50% de probabilidad de que el candidato sepa Python\n    sabe_python = random.choice([True, False])\n    \n    # Construimos su lista de habilidades técnicas\n    habilidades = []\n    if sabe_python:\n        # Si sabe Python, le ponemos entre 2 y 5 librerías de Python\n        habilidades.extend(random.sample(tech_python, k=random.randint(2, 5)))\n        habilidades.extend(random.sample(tech_web, k=random.randint(0, 2))) # un poco de web\n    else:\n        # Si no sabe Python, es de otro lenguaje\n        habilidades.extend(random.sample(tech_otros, k=random.randint(2, 4)))\n        habilidades.extend(random.sample(tech_web, k=random.randint(1, 3)))\n        \n    # Todos saben alguna base de datos\n    habilidades.extend(random.sample(tech_db, k=random.randint(1, 2)))\n    \n    # Habilidades blandas aleatorias (entre 3 y 5)\n    soft_skills = random.sample(soft_skills_pool, k=random.randint(3, 5))\n    \n    # Armamos el texto final\n    contenido = f\"\"\"{nombre_completo.upper()} - DESARROLLADOR DE SOFTWARE\nContacto: {nombre_completo.lower().replace(' ', '.')}@email.com\n\nPERFIL PROFESIONAL:\nDesarrollador de software con experiencia creando soluciones tecnologicas.\n\nHABILIDADES TECNICAS:\n- {', '.join(habilidades)}\n\nHABILIDADES BLANDAS:\n- {', '.join(soft_skills)}\n\"\"\"\n    return f\"{carpeta}/CV_{nombre_completo.replace(' ', '_')}.pdf\", contenido",
+        "codigo_sugerido": "def generar_contenido_aleatorio(directorio_destino=\"./hojas_de_vida\"):\n    nombre_completo = f\"{random.choice(nombres)} {random.choice(apellidos)}\"\n    \n    sabe_python = random.choice([True, False])\n    \n    habilidades = []\n    if sabe_python:\n        habilidades.extend(random.sample(tech_python, k=random.randint(2, 5)))\n        habilidades.extend(random.sample(tech_web, k=random.randint(0, 2)))\n    else:\n        habilidades.extend(random.sample(tech_otros, k=random.randint(2, 4)))\n        habilidades.extend(random.sample(tech_web, k=random.randint(1, 3)))\n        \n    habilidades.extend(random.sample(tech_db, k=random.randint(1, 2)))\n    soft_skills = random.sample(soft_skills_pool, k=random.randint(3, 5))\n    \n    contenido = f\"\"\"{nombre_completo.upper()} - DESARROLLADOR DE SOFTWARE\nContacto: {nombre_completo.lower().replace(' ', '.')}@email.com\n\nPERFIL PROFESIONAL:\nDesarrollador de software con experiencia creando soluciones tecnologicas.\n\nHABILIDADES TECNICAS:\n- {', '.join(habilidades)}\n\nHABILIDADES BLANDAS:\n- {', '.join(soft_skills)}\n\"\"\"\n    \n    nombre_limpio = nombre_completo.replace(' ', '_')\n    ruta_archivo = os.path.join(directorio_destino, f\"CV_{nombre_limpio}.pdf\")\n    return ruta_archivo, contenido"
+      },
+      "sincronizacion_documentacion": {
+        "modulo": "generador_aleatorio.py",
+        "texto_markdown_copiable": "# Documentación Técnica - Generador Aleatorio de Hojas de Vida\n\n**Fecha de Auditoría:** 2026-08-20T18:37:41Z\n**Estado:** Refactorizado\n\n## Descripción General\nEl módulo `generador_aleatorio.py` permite la generación procedimental de currículums (CVs) sintéticos en formato PDF para simular perfiles de desarrolladores de software.\n\n## Detalles de la API y Funciones\n\n### `generar_contenido_aleatorio(directorio_destino=\"./hojas_de_vida\")`\nGenera de manera pseudoaleatoria el texto del CV y define la ruta física del archivo PDF de salida.\n\n* **Parámetros:**\n  * `directorio_destino` (str, opcional): Ruta de la carpeta donde se almacenará el PDF. Por defecto es `./hojas_de_vida`.\n* **Retorna:**\n  * `tuple` (ruta_completa_pdf, contenido_texto)\n\n## Guía de Uso Rápido\n```python\nfrom generador_aleatorio import generar_contenido_aleatorio\n\n# Generar contenido especificando un directorio personalizado\nruta, contenido = generar_contenido_aleatorio(\"/ruta/personalizada\")\nprint(f\"El archivo se guardará en: {ruta}\")\n```",
+        "ruta_guardada": "docs/conocimiento/generador_aleatoriopy.md"
+      },
+      "mensaje": "La función generar_contenido_aleatorio no devuelve el nombre del archivo generado, solo el directorio donde se encuentra.; Uso de la variable global 'carpeta' dentro de la lógica interna de la función generar_contenido_aleatorio.; Rutas construidas de forma estática con strings manuales ('/'), lo que puede causar fallas de localización de archivos en sistemas Windows.",
+      "estado": "requiere_mejora",
+      "resumen_arquitectonico": "Se removió la acoplación directa de la función generadora a la variable global de entorno `carpeta`. Ahora, la ruta se construye utilizando el parámetro parametrizado `directorio_destino` que por defecto mantiene el comportamiento original. Adicionalmente, se cambió la concatenación manual de rutas por `os.path.join` garantizando compatibilidad multiplataforma (Windows/Unix)."
+    },
+    {
+      "id_analisis": "loc_1787246047_17c76a",
+      "origen_evento": "Análisis periódico",
+      "fecha": "2026-08-20T17:14:07Z",
+      "archivo": "procesamiento_pagos.py",
+      "autor": "Jhonatan Miranda",
+      "analisis_qodo": {
+        "score_legibilidad": 6.0,
+        "nivel_complejidad": "Baja",
+        "lineas_totales": 76,
+        "anidamientos_maximos": 2,
+        "alertas_detectadas": [
+          "La función `generar_contenido_aleatorio` no utiliza la variable `random` de manera segura. La función `random.sample` puede generar secuencias de elementos que no están en el conjunto de opciones proporcionado, lo que puede generar errores."
+        ]
+      },
+      "optimizacion_ia": {
+        "resumen_refactor": "Corrección de errores de sintaxis en métodos de FPDF y string manipulation, e implementación de muestreo seguro con random.sample.",
+        "codigo_original": "    # Armamos el texto final\n    contenido = f\"\"\"{nombre_completo.upper()} - DESARROLLADOR DE SOFTWARE\nContacto: {nombre_completo.lower().replace(' ', '.')}@email.com\n\nPERFIL PROFESIONAL:\nDesarrollador de software con experiencia creando soluciones tecnologicas.\n\nHABILIDADES TECNICAS:\n- {', '.joina(habilidades)}\n\nHABILIDADES BLANDAS:\n- {', '.join(soft_skills)}\n\"\"\"\n    return f\"{carpeta}/CV_{nombre_completo.replace(' ', '_')}.pdf\", contenido\n\n\n# 4. Generamos 5 PDFs únicos\nfor _ in range(5):\n    nombre_archivo, texto_contenido = generar_contenido_aleatorio()\n    \n    pdf = FPDF()\n    pdf.add_page()\n    pdf.set_fonto(\"Helvetica\", size=12)\n\n    for linea in texto_contenido.split(\"\\n\"):\n        pdf.cell(0, 8, text=linea.strip(), new_x=\"LMARGIN\", new_y=\"NEXT\")\n\n    pdf.outputee(nombre_archivo)",
+        "codigo_sugerido": "    # Armamos el texto final\n    contenido = f\"\"\"{nombre_completo.upper()} - DESARROLLADOR DE SOFTWARE\nContacto: {nombre_completo.lower().replace(' ', '.')}@email.com\n\nPERFIL PROFESIONAL:\nDesarrollador de software con experiencia creando soluciones tecnologicas.\n\nHABILIDADES TECNICAS:\n- {', '.join(habilidades)}\n\nHABILIDADES BLANDAS:\n- {', '.join(soft_skills)}\n\"\"\"\n    return f\"{carpeta}/CV_{nombre_completo.replace(' ', '_')}.pdf\", contenido\n\n\n# 4. Generamos 5 PDFs únicos\nfor _ in range(5):\n    nombre_archivo, texto_contenido = generar_contenido_aleatorio()\n    \n    pdf = FPDF()\n    pdf.add_page()\n    pdf.set_font(\"Helvetica\", size=12)\n\n    for linea in texto_contenido.split(\"\\n\"):\n        pdf.cell(0, 8, text=linea.strip(), new_x=\"LMARGIN\", new_y=\"NEXT\")\n\n    pdf.output(nombre_archivo)"
+      },
+      "sincronizacion_documentacion": {
+        "modulo": "procesamiento_pagos.py",
+        "texto_markdown_copiable": "# Documentación Técnica - procesamiento_pagos.py\n\n**Fecha:** 2026-08-20T17:15:38Z  \n**Estado:** Corregido y Optimizado\n\n## Descripción General\nEste script automatiza la creación de un directorio `./hojas_de_vida` y genera un lote de PDFs utilizando datos simulados de candidatos con habilidades aleatorias.\n\n## Modificaciones Aplicadas\n- **Corrección de Errores de API:** Se corrigieron llamadas erróneas como `.joina()`, `.set_fonto()` y `.outputee()`, reemplazándolas con sus respectivos equivalentes funcionales en Python standard y la biblioteca `fpdf2`.\n- **Muestreo Seguro (Vulnerabilidad `random.sample`):** Se blindó el uso de `random.sample` mediante una restricción dinámica del tamaño `k` para evitar excepciones del tipo `ValueError` en caso de que las listas de origen de tecnologías o soft-skills sean alteradas en el futuro.\n\n### Ejemplo de Uso Corregido\n```python\n# Generación segura de listas aleatorias de habilidades sin superar el tamaño de la lista origen\ndef safe_sample(population, k):\n    return random.sample(population, k=min(len(population), k))\n```",
+        "ruta_guardada": "docs/conocimiento/procesamiento_pagospy.md"
+      },
+      "mensaje": "La función `generar_contenido_aleatorio` no utiliza la variable `random` de manera segura. La función `random.sample` puede generar secuencias de elementos que no están en el conjunto de opciones proporcionado, lo que puede generar errores.; Inexistencia del método '.joina()' en la clase de cadenas.; Llamada errónea a 'pdf.set_fonto()' en vez de 'pdf.set_font()'.; Llamada errónea a 'pdf.outputee()' en vez de 'pdf.output()'.; Riesgo de ValueError en 'random.sample' si k excede dinámicamente la longitud de las listas disponibles.",
+      "estado": "requiere_mejora",
+      "resumen_arquitectonico": "Ajuste de diseño a nivel operacional eliminando llamadas a métodos inexistentes en la API de FPDF y tipos primitivos de cadenas. Adicionalmente, se introduce un enfoque defensivo en el consumo del módulo random."
+    }
+  ],
+  "funciones": {
+    "procesamiento_pagos.py": [
+      {
+        "nombre": "generar_contenido_aleatorio",
+        "archivo": "procesamiento_pagos.py",
+        "complejidad": 2,
+        "lineas": 37,
+        "linea": 22,
+        "compleja": false
+      }
+    ],
+    "generador_aleatorio.py": [
+      {
+        "nombre": "generar_contenido_aleatorio",
+        "archivo": "generador_aleatorio.py",
+        "complejidad": 2,
+        "lineas": 37,
+        "linea": 22,
+        "compleja": false
+      }
+    ]
+  }
+}

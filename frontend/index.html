@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auditor de calidad de código</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="bg"></div>
+    <header>
+      <div>
+        <p class="eyebrow">Auditor · métricas · arquitectura · docs autónomas</p>
+        <h1>Calidad de código y conocimiento</h1>
+      </div>
+      <div class="badges">
+        <span id="badge-qodo" class="badge warn">Ollama no disponible</span>
+        <span id="badge-gemini" class="badge warn">Gemini no configurado</span>
+        <span id="badge-watch" class="badge">Sin vigilar</span>
+      </div>
+    </header>
+
+    <section class="panel">
+      <label for="ruta">Repositorio o conjunto de scripts</label>
+      <div class="row">
+        <input
+          id="ruta"
+          type="text"
+          placeholder="C:\Users\Jhonatan\Desktop\validador-codigo\ejemplos"
+        />
+        <button id="btn-elegir" class="ghost" type="button">Elegir carpeta</button>
+        <select id="modo">
+          <option value="local">Local (Ctrl+S)</option>
+          <option value="git">Git (commit / push)</option>
+        </select>
+        <button id="btn-watch" type="button">Vigilar</button>
+        <button id="btn-stop" class="ghost" type="button">Detener</button>
+      </div>
+      <p class="hint">
+        Flujo: el script mide el archivo → si cambió, se arma un <strong>diff</strong> (solo lo
+        tocado y las funciones afectadas) → <strong>Ollama</strong> lo revisa → Gemini entra solo
+        si hay falencias o Ollama falla. Así se ahorran tokens.
+      </p>
+    </section>
+
+    <section id="alerta-config" class="alerta hidden"></section>
+
+    <section class="metrics" id="metrics">
+      <article class="card">
+        <span>Salud global</span>
+        <strong id="m-score">—</strong>
+      </article>
+      <article class="card">
+        <span>Archivos analizados</span>
+        <strong id="m-archivos">0</strong>
+      </article>
+      <article class="card">
+        <span>Funciones complejas</span>
+        <strong id="m-funciones">0</strong>
+      </article>
+      <article class="card">
+        <span>Docs sincronizados</span>
+        <strong id="m-docs">0</strong>
+      </article>
+      <article class="card">
+        <span>Alertas de forma</span>
+        <strong id="m-alertas">0</strong>
+      </article>
+      <article class="card">
+        <span>Última actualización</span>
+        <strong id="m-fecha" class="small">—</strong>
+      </article>
+    </section>
+
+    <section class="grid-2">
+      <div>
+        <div class="historial-head">
+          <h2>Funciones complejas</h2>
+          <span id="count-fn">0</span>
+        </div>
+        <div id="funciones" class="historial lista-scroll">
+          <p class="empty">Aún no hay funciones medidas.</p>
+        </div>
+      </div>
+      <div>
+        <div class="historial-head">
+          <h2>Base de conocimiento</h2>
+          <span id="count-docs">0 docs</span>
+        </div>
+        <div id="documentos" class="historial lista-scroll">
+          <p class="empty">Las guías aparecerán en docs/conocimiento/.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="historial-wrap">
+      <div class="historial-head">
+        <h2>Cambios arquitectónicos recientes</h2>
+      </div>
+      <pre id="changelog" class="changelog">Sin changelog todavía.</pre>
+    </section>
+
+    <section class="historial-wrap">
+      <div class="historial-head">
+        <h2>Historial de análisis</h2>
+        <span id="count-hist">0 eventos</span>
+      </div>
+      <div id="historial" class="historial">
+        <p class="empty">Aún no hay análisis. Elige una carpeta y guarda un archivo.</p>
+      </div>
+    </section>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
